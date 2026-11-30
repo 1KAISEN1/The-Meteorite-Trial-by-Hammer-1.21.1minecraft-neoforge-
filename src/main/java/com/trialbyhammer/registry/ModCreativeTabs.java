@@ -30,6 +30,7 @@ public final class ModCreativeTabs {
             .icon(() -> new ItemStack(ModItems.FORGE_PROBE.get()))
             .displayItems((parameters, output) -> {
                 // 这里按"玩家会怎么找"的顺序排列，而不是按注册顺序。
+                output.accept(ModItems.HEATING_FORGE.get());
                 output.accept(ModItems.FORGE_PROBE.get());
             })
             .build());

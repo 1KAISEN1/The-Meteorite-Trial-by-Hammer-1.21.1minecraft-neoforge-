@@ -85,6 +85,24 @@ public class ForgeProbeBlockEntity extends BlockEntity {
         this.force = Math.max(0.05F, Math.min(1.0F, force));
     }
 
+    /** 工件是否已经够热。加热炉用它跳过无效加热。 */
+    public boolean isHot() {
+        return blade.temperature(0) >= 800.0F;
+    }
+
+    /**
+     * 把工件温度朝目标值推进一步。
+     *
+     * <p>用指数逼近，不会瞬间到顶。rate 是每 tick 的比例。</p>
+     */
+    public void heatToward(float targetC, float rate) {
+        for (int i = 0; i < MpmBlade.COUNT; i++) {
+            float t = blade.temperature(i);
+            blade.setTemperature(i, t + (targetC - t) * rate);
+        }
+        setChanged();
+    }
+
     // ---- 存档 ----
 
     @Override

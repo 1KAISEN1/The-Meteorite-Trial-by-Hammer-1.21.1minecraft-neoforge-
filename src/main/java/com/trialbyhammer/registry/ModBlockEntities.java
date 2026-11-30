@@ -1,6 +1,7 @@
 package com.trialbyhammer.registry;
 
 import com.trialbyhammer.TrialByHammer;
+import com.trialbyhammer.forge.HeatingForgeBlockEntity;
 import com.trialbyhammer.probe.ForgeProbeBlockEntity;
 
 import net.minecraft.core.registries.Registries;
@@ -24,6 +25,11 @@ public final class ModBlockEntities {
     public static final Supplier<BlockEntityType<ForgeProbeBlockEntity>> FORGE_PROBE =
             BLOCK_ENTITIES.register("forge_probe", () -> BlockEntityType.Builder
                     .of(ForgeProbeBlockEntity::new, ModBlocks.FORGE_PROBE.get())
+                    .build(null));
+
+    public static final Supplier<BlockEntityType<HeatingForgeBlockEntity>> HEATING_FORGE =
+            BLOCK_ENTITIES.register("heating_forge", () -> BlockEntityType.Builder
+                    .of(HeatingForgeBlockEntity::new, ModBlocks.HEATING_FORGE.get())
                     .build(null));
 
     private ModBlockEntities() {

@@ -1,6 +1,7 @@
 package com.trialbyhammer.registry;
 
 import com.trialbyhammer.TrialByHammer;
+import com.trialbyhammer.forge.HeatingForgeBlock;
 import com.trialbyhammer.probe.ForgeProbeBlock;
 
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -31,6 +32,17 @@ public final class ModBlocks {
                     .strength(3.5F)
                     // 原型阶段不要求工具：手也能挖，省得测试时还要先找镐
                     .noOcclusion()));
+
+    /**
+     * 加热炉：给附近的锻造台加热。
+     *
+     * <p>右键点燃，潜行右键熄灭。这是"温度从哪来"的唯一入口。</p>
+     */
+    public static final DeferredBlock<HeatingForgeBlock> HEATING_FORGE = BLOCKS.register(
+            "heating_forge",
+            () -> new HeatingForgeBlock(BlockBehaviour.Properties.of()
+                    .strength(3.5F)
+                    .lightLevel(state -> 13)));
 
     private ModBlocks() {
     }

@@ -1,6 +1,7 @@
 {
   "itemGroup.trial_by_hammer": "The Meteorite: Trial by Hammer Tab",
   "block.trial_by_hammer.forge_probe": "Forge Probe",
+  "block.trial_by_hammer.heating_forge": "Heating Forge",
   "block.trial_by_hammer.meteorite_ore": "Meteorite Ore",
   "block.trial_by_hammer.meteorite_sand": "Meteorite Sand",
   "item.trial_by_hammer.meteorite_ingot": "Meteorite Ingot",

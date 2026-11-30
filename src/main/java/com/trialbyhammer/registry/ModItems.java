@@ -26,6 +26,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FORGE_PROBE =
             ITEMS.registerSimpleBlockItem("forge_probe", ModBlocks.FORGE_PROBE);
 
+    /** 加热炉的物品形态。 */
+    public static final DeferredItem<BlockItem> HEATING_FORGE =
+            ITEMS.registerSimpleBlockItem("heating_forge", ModBlocks.HEATING_FORGE);
+
     private ModItems() {
     }
 }
