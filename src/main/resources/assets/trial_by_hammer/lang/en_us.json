@@ -7,6 +7,7 @@
   "item.trial_by_hammer.meteorite_ingot": "Meteorite Ingot",
   "item.trial_by_hammer.unrefined_meteorite_ore": "Unrefined Meteorite Ore",
   "item.trial_by_hammer.artisan_hammer": "Artisan Hammer",
+  "item.trial_by_hammer.blade": "Blade Blank",
   "biome.trial_by_hammer.meteorite_desert": "Meteorite Desert",
   "fml.menu.mods.info.description.trial_by_hammer": "A forging-focused content mod built around meteorite iron, alloys and controlled heat."
 }

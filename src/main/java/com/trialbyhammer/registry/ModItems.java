@@ -1,8 +1,11 @@
 package com.trialbyhammer.registry;
 
 import com.trialbyhammer.TrialByHammer;
+import com.trialbyhammer.item.BladeData;
+import com.trialbyhammer.item.BladeItem;
 
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -29,6 +32,16 @@ public final class ModItems {
     /** 加热炉的物品形态。 */
     public static final DeferredItem<BlockItem> HEATING_FORGE =
             ITEMS.registerSimpleBlockItem("heating_forge", ModBlocks.HEATING_FORGE);
+
+    /**
+     * 工件：可搬运的粒子云。
+     *
+     * <p>单件堆叠。默认带一个空的 BladeData 组件，放上铁砧时生成默认形状。</p>
+     */
+    public static final DeferredItem<BladeItem> BLADE = ITEMS.register("blade",
+            () -> new BladeItem(new Item.Properties()
+                    .stacksTo(1)
+                    .component(ModComponents.BLADE_DATA.get(), BladeData.empty())));
 
     private ModItems() {
     }

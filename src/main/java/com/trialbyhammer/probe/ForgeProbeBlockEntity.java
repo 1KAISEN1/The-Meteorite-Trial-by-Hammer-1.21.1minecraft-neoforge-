@@ -33,6 +33,9 @@ public class ForgeProbeBlockEntity extends BlockEntity {
     /** 当前力度（0–1），原型阶段固定。 */
     private float force = 0.6F;
 
+    /** 铁砧上是否有工件。没有工件时锤击不产生形变。 */
+    private boolean hasWorkpiece = false;
+
     public ForgeProbeBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FORGE_PROBE.get(), pos, state);
     }
@@ -88,6 +91,24 @@ public class ForgeProbeBlockEntity extends BlockEntity {
     /** 工件是否已经够热。加热炉用它跳过无效加热。 */
     public boolean isHot() {
         return blade.temperature(0) >= 800.0F;
+    }
+
+    /** 铁砧上是否有工件。 */
+    public boolean hasWorkpiece() {
+        return hasWorkpiece;
+    }
+
+    /** 把工件放上铁砧。空数据表示新坯料。 */
+    public void placeWorkpiece(com.trialbyhammer.item.BladeData data) {
+        com.trialbyhammer.item.BladeItem.apply(data, blade);
+        hasWorkpiece = true;
+        setChanged();
+    }
+
+    /** 取走工件。粒子云数据由调用方先打包。 */
+    public void clearWorkpiece() {
+        hasWorkpiece = false;
+        setChanged();
     }
 
     /**

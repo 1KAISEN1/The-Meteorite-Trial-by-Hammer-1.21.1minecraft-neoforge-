@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -66,7 +67,16 @@ public class ForgeProbeBlock extends BaseEntityBlock {
         }
 
         if (player.isShiftKeyDown()) {
-            probe.reset();
+            // 潜行 + 右键：把工件取回背包
+            if (probe.hasWorkpiece() && !level.isClientSide()) {
+                ItemStack blade = new ItemStack(com.trialbyhammer.registry.ModItems.BLADE.get());
+                blade.set(com.trialbyhammer.registry.ModComponents.BLADE_DATA.get(),
+                        com.trialbyhammer.item.BladeItem.extract(probe.blade()));
+                if (!player.getInventory().add(blade)) {
+                    player.drop(blade, false);
+                }
+                probe.clearWorkpiece();
+            }
             return InteractionResult.CONSUME;
         }
 
@@ -82,6 +92,36 @@ public class ForgeProbeBlock extends BaseEntityBlock {
                 (float) look.y,
                 (float) look.z);
         return InteractionResult.CONSUME;
+    }
+
+    /**
+     * 手持工件右键：把工件放上铁砧。
+     */
+    @Override
+    protected net.minecraft.world.ItemInteractionResult useItemOn(
+            ItemStack stack, BlockState state, Level level, BlockPos pos,
+            Player player, net.minecraft.world.InteractionHand hand,
+            BlockHitResult hitResult) {
+        if (!(stack.getItem() instanceof com.trialbyhammer.item.BladeItem)) {
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!(level.getBlockEntity(pos) instanceof ForgeProbeBlockEntity probe)) {
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        com.trialbyhammer.item.BladeData data =
+                stack.get(com.trialbyhammer.registry.ModComponents.BLADE_DATA.get());
+        if (data == null) {
+            data = com.trialbyhammer.item.BladeData.empty();
+        }
+
+        if (!level.isClientSide()) {
+            probe.placeWorkpiece(data);
+            if (!player.isCreative()) {
+                stack.shrink(1);
+            }
+        }
+        return net.minecraft.world.ItemInteractionResult.SUCCESS;
     }
 
     @Override

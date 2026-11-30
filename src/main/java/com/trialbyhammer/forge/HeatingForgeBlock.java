@@ -75,6 +75,37 @@ public class HeatingForgeBlock extends BaseEntityBlock {
         return InteractionResult.CONSUME;
     }
 
+    /**
+     * 手持工件右键：把工件加热到目标温度。
+     *
+     * <p>这是"把工件拿到炉子边"的动作。加热直接改物品里的温度，
+     * 不需要把工件放进方块。</p>
+     */
+    @Override
+    protected net.minecraft.world.ItemInteractionResult useItemOn(
+            net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
+            Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hitResult) {
+        if (!(stack.getItem() instanceof com.trialbyhammer.item.BladeItem)) {
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!(level.getBlockEntity(pos) instanceof HeatingForgeBlockEntity forge)) {
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        forge.setLit(true);
+
+        if (!level.isClientSide()) {
+            var data = stack.get(com.trialbyhammer.registry.ModComponents.BLADE_DATA.get());
+            if (data != null) {
+                float heated = Math.min(TARGET_C, data.temperature() + 250.0F);
+                stack.set(com.trialbyhammer.registry.ModComponents.BLADE_DATA.get(),
+                        new com.trialbyhammer.item.BladeData(
+                                data.positions(), heated, data.material()));
+            }
+        }
+        return net.minecraft.world.ItemInteractionResult.SUCCESS;
+    }
+
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         // 点燃时冒烟。纯视觉，不参与物理。

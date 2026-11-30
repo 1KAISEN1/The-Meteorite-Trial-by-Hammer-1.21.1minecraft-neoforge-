@@ -2,6 +2,7 @@ package com.trialbyhammer;
 
 import com.trialbyhammer.registry.ModBlockEntities;
 import com.trialbyhammer.registry.ModBlocks;
+import com.trialbyhammer.registry.ModComponents;
 import com.trialbyhammer.registry.ModCreativeTabs;
 import com.trialbyhammer.registry.ModItems;
 
@@ -41,6 +42,7 @@ public final class TrialByHammer {
         ModBlocks.BLOCKS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
+        ModComponents.COMPONENTS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
 
         LOGGER.info("Trial by Hammer 开始加载（{}）", modContainer.getModId());
