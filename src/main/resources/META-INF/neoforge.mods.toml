@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-license = "MIT"
+license = "MITNC-1.0"
 
 [[mods]]
 modId = "trial_by_hammer"
