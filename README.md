@@ -55,7 +55,7 @@ Create 6.0.10 把 Flywheel / Ponder / Registrate 以 jar-in-jar 形式内嵌。
 
 ## 许可证
 
-MIT，见 [LICENSE](LICENSE)。
+本项目由 KAISEN1 原创的代码和资源采用 MITNC-1.0（MIT + NO CLAUDE），见 [LICENSE](LICENSE)。第三方依赖及材料仍遵循各自原有许可证。
 
 ## 又及
 
